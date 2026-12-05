@@ -1,0 +1,313 @@
+/*
+Theme Name: Tapicería New Millenium
+Theme URI: https://www.instagram.com/tapicerianewmillenium/
+Author: Anderson Eduardo Vasquez / Tapicería New Millenium
+Author URI: https://www.instagram.com/andersoneduardovasquez/
+Description: Tema personalizado de alto rendimiento y diseño técnico oscuro idéntico al estándar Inmosec, adaptado integralmente para Tapicería New Millenium (Muebles, Automotriz, Motos y Bolsos en Maracaibo, Zulia).
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 8.0
+License: Proprietary
+Text Domain: tapiceria-nm
+*/
+
+@font-face {
+  font-family: 'Conthrax';
+  src: url('assets/fonts/Conthrax-SemiBold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+.logo-inmo-cap {
+  font-size: 1.18em;
+  line-height: 1;
+  forced-color-adjust: none;
+  transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo-sec-black {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  color: #05070b !important;
+  -webkit-text-fill-color: #05070b !important;
+  forced-color-adjust: none;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.32), 0 4px 10px rgba(0, 0, 0, 0.9);
+  transition: text-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo-sec-black::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.085em rgba(203, 213, 225, 0.68);
+  text-shadow: none;
+  pointer-events: none;
+  user-select: none;
+  transition: -webkit-text-stroke-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo-ca-accent {
+  transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inmosec-title-fx {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inmosec-title-fx::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent 0%, #00b4d8 25%, #38bdf8 50%, #0284c7 75%, transparent 100%);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.inmosec-title-fx .logo-sheen {
+  position: absolute;
+  inset: -4px -20%;
+  background: linear-gradient(110deg, transparent 35%, rgba(186, 230, 253, 0.42) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.inmosec-title-fx:hover {
+  transform: translateY(-2px) scale(1.025);
+  letter-spacing: 0.055em;
+}
+
+.inmosec-title-fx:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.inmosec-title-fx:hover .logo-sheen {
+  transform: translateX(120%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inmosec-title-fx:hover .logo-inmo-cap {
+  color: #38bdf8;
+  filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.75));
+}
+
+.inmosec-title-fx:hover .logo-sec-black {
+  color: #020306 !important;
+  -webkit-text-fill-color: #020306 !important;
+  text-shadow: 0 0 22px rgba(34, 211, 238, 0.8), 0 4px 14px rgba(0, 0, 0, 0.95);
+}
+
+.inmosec-title-fx:hover .logo-sec-black::before {
+  -webkit-text-stroke-color: rgba(56, 189, 248, 0.98);
+}
+
+.inmosec-title-fx:hover .logo-ca-accent {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+}
+
+body {
+  background-color: #03060d;
+  color: #f1f5f9;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #0a101d;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+.hero-slide {
+  transition: opacity 0.45s ease-in-out, transform 0.45s ease-in-out;
+}
+
+.nav-spy-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-spy-link::after {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -5px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0284c7, #06b6d4);
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.85);
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.nav-spy-link.nav-spy-active {
+  color: #22d3ee !important;
+}
+
+.nav-spy-link.nav-spy-active::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.hero-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.065) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
+}
+
+@keyframes heroDotFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.carousel-dot-fill {
+  transform-origin: left;
+  animation: heroDotFill 3200ms linear forwards;
+}
+
+.hero-paused .carousel-dot-fill {
+  animation-play-state: paused;
+}
+
+.inmosec-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #06b6d4 var(--range-progress, 30%), #1e293b var(--range-progress, 30%));
+  outline: none;
+}
+
+.inmosec-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #06b6d4;
+  border: 3px solid #020617;
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.75);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.inmosec-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.95);
+}
+
+.inmosec-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #06b6d4;
+  border: 3px solid #020617;
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.75);
+  cursor: pointer;
+}
+
+@keyframes quoteFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.quote-panel-active {
+  animation: quoteFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes inmosecMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: inmosecMarquee 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.calidad-pair-item {
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.calidad-row-active {
+  border-color: rgba(6, 182, 212, 0.75) !important;
+  background-color: rgba(8, 51, 68, 0.45) !important;
+  transform: translateX(4px);
+}
+
+#calidadCardInformal .calidad-row-active {
+  border-color: rgba(239, 68, 68, 0.75) !important;
+  background-color: rgba(69, 10, 10, 0.45) !important;
+  transform: translateX(4px);
+}
+
+.calidad-row-dimmed {
+  opacity: 0.55;
+}
